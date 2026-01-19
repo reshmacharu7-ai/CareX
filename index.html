@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareX - EVA-CARE</title>
+<style>
+/* GLOBAL */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+html {scroll-behavior: smooth;}
+body {background: #0f0c29; color: #fff; overflow-x:hidden;}
+
+/* NAVIGATION */
+nav {
+  position: fixed; width: 100%; top:0; left:0;
+  display:flex; justify-content: space-between; align-items:center;
+  padding:1rem 2rem; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); z-index:1000;
+}
+nav ul {display:flex; gap:2rem; list-style:none;}
+nav ul li a {color:#fff; font-weight:500; transition:0.3s;}
+nav ul li a:hover {color:#ff6a95;}
+.logo {font-weight:bold; font-size:1.3rem; letter-spacing:1px;}
+
+/* HERO SECTION */
+.hero {
+  text-align:center; position:relative; overflow:hidden; height:100vh; display:flex;
+  flex-direction: column; justify-content: center; align-items: center;
+}
+.hero::before {
+  content:""; position:absolute; top:0; left:0; width:200%; height:200%;
+  background: linear-gradient(45deg,#ff6a95,#a18cd1,#ff87ab,#ff6a95);
+  background-size: 400% 400%; z-index:-2; transition: transform 0.1s;
+}
+.hero::after {
+  content:""; position:absolute; top:0; left:0; width:200%; height:200%;
+  background: linear-gradient(135deg,#302b63,#0f0c29,#2e2e3f,#302b63);
+  background-size: 400% 400%; opacity:0.5; z-index:-1; animation: slowWave 20s ease infinite;
+}
+@keyframes slowWave {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.hero h1 {font-size:4rem; margin-bottom:1rem; color: #fff; text-shadow: 0 0 25px rgba(255,106,149,0.7); animation: floatText 3s ease-in-out infinite alternate;}
+.hero p {font-size:1.5rem; margin-bottom:2rem; opacity:0; animation:fadeIn 2s forwards 1s;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatText {from{transform:translateY(0)}to{transform:translateY(-10px)}}
+button{cursor:pointer;border:none;border-radius:30px;padding:0.8rem 2rem;background: linear-gradient(135deg, #ff6a95, #ff87ab);color:#fff;font-weight:600;font-size:1rem;transition: all 0.3s;}
+button:hover{transform: scale(1.05); box-shadow:0 0 15px rgba(255,106,149,0.6);}
+
+/* SECTIONS */
+section {min-height: 100vh; display:flex; flex-direction: column; justify-content:center; align-items:center; padding:4rem 2rem; position:relative; overflow:hidden; opacity:0; transform:translateY(50px); transition: all 1s ease;}
+section.visible {opacity:1; transform:translateY(0);}
+.section-dark {background: linear-gradient(135deg, #1c1c2b, #2e2e3f);}
+.section-light {background: linear-gradient(135deg, #2b2b3a, #3e3e5c);}
+
+/* FEATURE CARDS */
+.features-container {display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;}
+.feature-card {background: linear-gradient(135deg, #ff6a95, #ff87ab); border-radius:20px; padding:2rem; min-width:250px; max-width:300px; flex-shrink:0; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow:hidden;}
+.feature-card:hover {transform: translateY(-10px) rotateX(3deg); box-shadow:0 25px 35px rgba(0,0,0,0.5);}
+.feature-card i {font-size:2.5rem; margin-bottom:1rem; display:block; color:#fff; animation: iconBounce 2s infinite;}
+@keyframes iconBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* ABOUT CARDS */
+.about-container {display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:2rem;}
+.about-card {background: linear-gradient(135deg, #302b63,#24243e); border-radius:20px; padding:2rem; min-width:250px; max-width:300px; box-shadow:0 10px 20px rgba(0,0,0,0.4); transition: transform 0.3s, box-shadow 0.3s;}
+.about-card:hover{transform: translateY(-10px); box-shadow:0 20px 30px rgba(255,106,149,0.5);}
+.about-card i {font-size:2rem; margin-bottom:1rem; color:#ff6a95; display:block; animation: iconBounce 2s infinite;}
+
+/* PIE CHARTS */
+.pie-container {display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:2rem;}
+.pie {position:relative; width:120px; height:120px; border-radius:50%; background: conic-gradient(#ff6a95 0% 0%, #fff 0% 100%);}
+.pie::after{content:''; position:absolute; top:10px; left:10px; width:100px;height:100px; border-radius:50%; background:#2b2b3a;}
+
+/* PROGRESS BARS */
+.progress-bar {background:#2b2b3a; border-radius:10px; overflow:hidden; width:250px; height:15px; margin:0.5rem 0;}
+.progress-bar-inner {height:100%; width:0; background: #ff6a95; border-radius:10px; transition: width 2s;}
+
+/* CONTACT */
+.contact form {display:flex; flex-direction:column; gap:1rem; width:100%; max-width:400px;}
+input, textarea {padding:0.8rem;border-radius:10px;border:none;outline:none;font-size:1rem;}
+
+/* FOOTER */
+footer {text-align:center; padding:2rem; background: rgba(0,0,0,0.5);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:3rem;}
+  .hero p{font-size:1.2rem;}
+  .features-container,.about-container{flex-direction:column;align-items:center;}
+  .pie-container{flex-direction:column;}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">CareX</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#mvp">MVP</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <h1>CareX</h1>
+  <p>Continuous AI-Based Response and Enhanced Experiential Care for Women</p>
+  <button onclick="document.getElementById('about').scrollIntoView()">Learn More</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-dark">
+  <h2>About EVA-CARE</h2>
+  <p>EVA-CARE is an AI-driven healthcare and safety system for women, combining health tracking, emotional & mental well-being, safety automation, and predictive intelligence in a single platform.</p>
+  <div class="about-container">
+    <div class="about-card"><i class="fa-solid fa-heart"></i><h3>Health Tracking</h3><p>Monitor cycles, PMS, and hormonal phases for personalized insights.</p></div>
+    <div class="about-card"><i class="fa-solid fa-brain"></i><h3>Emotional Wellness</h3><p>Mood journaling, stress tracking, burnout detection, and guided support.</p></div>
+    <div class="about-card"><i class="fa-solid fa-shield-halved"></i><h3>Safety & Alerts</h3><p>Instant SOS alerts, silent notifications, and caregiver alerts.</p></div>
+    <div class="about-card"><i class="fa-solid fa-chart-line"></i><h3>Predictive Intelligence</h3><p>Forecast health risks and provide preventive recommendations using AI.</p></div>
+  </div>
+  <p style="margin-top:2rem; font-style:italic;">Why CareX? Continuous care, all-in-one solution, safety-first design, and real-time insights for women’s well-being.</p>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section section-light">
+  <h2>Features</h2>
+  <div class="features-container">
+    <div class="feature-card"><i class="fa-solid fa-robot"></i><h3>AI Carebot</h3><p>Conversational AI for daily check-ins, mental health support, and emergency detection.</p></div>
+    <div class="feature-card"><i class="fa-solid fa-heart-pulse"></i><h3>Menstrual & Health Tracking</h3><p>Cycle monitoring, PMS tracking, and hormonal phase awareness for personalized care.</p></div>
+    <div class="feature-card"><i class="fa-solid fa-brain"></i><h3>Emotional Wellness</h3><p>Mood journaling, stress tracking, burnout risk scoring, and guided calming prompts.</p></div>
+    <div class="feature-card"><i class="fa-solid fa-shield-halved"></i><h3>Safety Automation</h3><p>SOS triggers, silent alerts, and location-based emergency notifications.</p></div>
+    <div class="feature-card"><i class="fa-solid fa-chart-line"></i><h3>Predictive Intelligence</h3><p>Health forecasting, risk prediction, and preventive alerts using AI-driven logic.</p></div>
+  </div>
+</section>
+
+<!-- MVP -->
+<section id="mvp" class="section section-dark">
+  <h2>MVP Highlights</h2>
+  <p>Core functionalities in the initial release:</p>
+  <div class="pie-container">
+    <div class="pie" id="pie1"></div>
+    <div class="pie" id="pie2"></div>
+    <div class="pie" id="pie3"></div>
+  </div>
+  <div style="margin-top:2rem;">
+    <div><strong>AI Chatbot:</strong></div>
+    <div class="progress-bar"><div class="progress-bar-inner" id="pb1"></div></div>
+    <div><strong>Menstrual Tracking:</strong></div>
+    <div class="progress-bar"><div class="progress-bar-inner" id="pb2"></div></div>
+    <div><strong>Mood Logging:</strong></div>
+    <div class="progress-bar"><div class="progress-bar-inner" id="pb3"></div></div>
+    <div style="margin-top:1rem; font-style:italic;">Future roadmap includes predictive analytics, caregiver dashboard, IoT integration, and AI-based personalized recommendations.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-light contact">
+  <h2>Contact / Get Started</h2>
+  <form onsubmit="alert('Message sent! This is a static demo form.'); return false;">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Message or Inquiry"></textarea>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2026 CareX - EVA-CARE. All rights reserved.</p>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('nav a').forEach(link=>{
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Animate pie charts
+function animatePie(pieId, percent){
+  let pie = document.getElementById(pieId);
+  let current = 0;
+  let interval = setInterval(()=>{
+    current++;
+    pie.style.background = `conic-gradient(#ff6a95 0% ${current}%, #fff ${current}% 100%)`;
+    if(current>=percent) clearInterval(interval);
+  },15);
+}
+animatePie('pie1', 70);
+animatePie('pie2', 85);
+animatePie('pie3', 60);
+
+// Animate progress bars
+function animateProgress(id, percent){
+  let el = document.getElementById(id);
+  setTimeout(()=>{el.style.width = percent+'%';},500);
+}
+animateProgress('pb1', 90);
+animateProgress('pb2', 85);
+animateProgress('pb3', 80);
+
+// Section fade-in on scroll
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
